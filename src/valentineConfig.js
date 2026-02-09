@@ -97,5 +97,5 @@ export default {
   ],
 
   // Music
-  musicUrl: '/music/phyno ft fave.mp3'
+  musicUrl: "/music/romantic-song.mp3"
 };
