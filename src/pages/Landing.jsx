@@ -1,13 +1,39 @@
 import { motion } from 'framer-motion';
 import { Heart, Sparkles } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import valentineConfig from '../valentineConfig';
 
 function Landing({ onNavigate }) {
   const [showButton, setShowButton] = useState(false);
+  const [timeTogether, setTimeTogether] = useState('');
 
   useEffect(() => {
     const timer = setTimeout(() => setShowButton(true), 2000);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const startDate = new Date(valentineConfig.relationshipStartDate);
+    const today = new Date();
+    
+    const yearsDiff = today.getFullYear() - startDate.getFullYear();
+    const monthsDiff = today.getMonth() - startDate.getMonth();
+    const totalMonths = yearsDiff * 12 + monthsDiff;
+    
+    if (totalMonths < 1) {
+      const daysDiff = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+      setTimeTogether(`${daysDiff} Days of Pure Magic`);
+    } else if (totalMonths < 12) {
+      setTimeTogether(`${totalMonths} ${totalMonths === 1 ? 'Month' : 'Months'} of Pure Magic`);
+    } else {
+      const years = Math.floor(totalMonths / 12);
+      const months = totalMonths % 12;
+      if (months === 0) {
+        setTimeTogether(`${years} ${years === 1 ? 'Year' : 'Years'} of Pure Magic`);
+      } else {
+        setTimeTogether(`${years}Y ${months}M of Pure Magic`);
+      }
+    }
   }, []);
 
   return (
@@ -39,7 +65,7 @@ function Landing({ onNavigate }) {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5, duration: 1 }}
         >
-          6 Months of Pure Magic
+          {timeTogether || '6 Months of Pure Magic'}
         </motion.h1>
 
         <motion.p

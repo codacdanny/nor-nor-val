@@ -26,7 +26,7 @@ export default {
       color: '#f97f51'
     },
     {
-      title: '6 Months Strong',
+      title: " All these months Strong',
       date: 'September 2024',
       description: 'And I fall for you more deeply every single day.',
       color: '#ff4757'
